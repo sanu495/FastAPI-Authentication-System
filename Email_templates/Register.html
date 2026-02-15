@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New User Signup Notification</title>
+</head>
+
+<body
+    style="margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f4f4;">
+    <table role="presentation" style="width: 100%; border-collapse: collapse; background-color: #f4f4f4;">
+        <tr>
+            <td align="center" style="padding: 40px 20px;">
+                <!-- Main Container -->
+                <table role="presentation"
+                    style="width: 100%; max-width: 600px; border-collapse: collapse; background-color: #ffffff; border-radius: 12px; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+
+                    <!-- Header -->
+                    <tr>
+                        <td
+                            style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); padding: 40px 30px; text-align: center; border-radius: 12px 12px 0 0;">
+                            <div
+                                style="width: 80px; height: 80px; background-color: rgba(255, 255, 255, 0.2); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 20px;">
+                                <span style="font-size: 40px; color: #ffffff;">🎉</span>
+                            </div>
+                            <h1 style="color: #ffffff; margin: 0; font-size: 28px; font-weight: 600;">New User Signup
+                                Alert</h1>
+                            <p style="color: rgba(255, 255, 255, 0.9); font-size: 14px; margin: 10px 0 0 0;">A new user
+                                has joined the platform</p>
+                        </td>
+                    </tr>
+
+                    <!-- Body Content -->
+                    <tr>
+                        <td style="padding: 40px 30px;">
+                            <p style="color: #333333; font-size: 16px; line-height: 1.6; margin: 0 0 20px 0;">
+                                Hello Team,
+                            </p>
+
+                            <p style="color: #555555; font-size: 15px; line-height: 1.6; margin: 0 0 25px 0;">
+                                A new user has successfully signed up for an account on <strong>Yotzaac</strong>.
+                                Below are the details of the new user registration.
+                            </p>
+
+                            <!-- User Information Box -->
+                            <table role="presentation"
+                                style="width: 100%; border-collapse: collapse; background-color: #f8f9fa; border-radius: 8px; margin: 25px 0;">
+                                <tr>
+                                    <td style="padding: 25px;">
+                                        <p
+                                            style="color: #333333; font-size: 14px; line-height: 1.6; margin: 0 0 15px 0; font-weight: 600;">
+                                            👤 User Details:
+                                        </p>
+                                        <table role="presentation" style="width: 100%; border-collapse: collapse;">
+                                            <tr>
+                                                <td
+                                                    style="padding: 8px 0; color: #6b7280; font-size: 14px; width: 35%;">
+                                                    Full Name:</td>
+                                                <td
+                                                    style="padding: 8px 0; color: #333333; font-size: 14px; font-weight: 600;">
+                                                    {{Username}}</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding: 8px 0; color: #6b7280; font-size: 14px;">Email
+                                                    Address:</td>
+                                                <td
+                                                    style="padding: 8px 0; color: #333333; font-size: 14px; font-weight: 600;">
+                                                    {{Useremail}}</td>
+                                            </tr>
+                                        </table>
+
+
+                                        <!-- Action Required Section -->
+                                        <table role="presentation"
+                                            style="width: 100%; border-collapse: collapse; background-color: #fef3c7; border-left: 4px solid #f59e0b; border-radius: 6px; margin: 25px 0;">
+                                            <tr>
+                                                <td style="padding: 20px;">
+                                                    <p
+                                                        style="color: #92400e; font-size: 14px; line-height: 1.6; margin: 0 0 10px 0; font-weight: 600;">
+                                                        📌 Action Items:
+                                                    </p>
+                                                    <ul
+                                                        style="color: #92400e; font-size: 13px; line-height: 1.8; margin: 0; padding-left: 20px;">
+                                                        <li>Welcome email has been sent automatically</li>
+                                                        <li>Account verification pending (if applicable)</li>
+                                                        <li>Consider follow-up within 24 hours</li>
+                                                        <li>Monitor user onboarding progress</li>
+                                                    </ul>
+                                                </td>
+                                            </tr>
+                                        </table>
+
+                                        <!-- Quick Actions -->
+                                        <table role="presentation"
+                                            style="width: 100%; border-collapse: collapse; margin: 30px 0;">
+                                            <tr>
+                                                <td align="center" style="padding: 10px;">
+                                                    <a href="[VIEW_USER_PROFILE_LINK]"
+                                                        style="display: inline-block; padding: 14px 30px; background: linear-gradient(135deg, #e94560 0%, #c62a4c 100%); color: #ffffff; text-decoration: none; border-radius: 8px; font-size: 15px; font-weight: 600; margin: 5px;">View
+                                                        User Profile</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td align="center" style="padding: 10px;">
+                                                    <a href="[ADMIN_DASHBOARD_LINK]"
+                                                        style="display: inline-block; padding: 14px 30px; background: transparent; border: 2px solid #e94560; color: #e94560; text-decoration: none; border-radius: 8px; font-size: 15px; font-weight: 600; margin: 5px;">Go
+                                                        to Admin Dashboard</a>
+                                                </td>
+                                            </tr>
+                                        </table>
+
+                                        <p
+                                            style="color: #555555; font-size: 14px; line-height: 1.6; margin: 25px 0 0 0;">
+                                            This is an automated notification sent from the Yotzaac platform.<br><br>
+                                            Best regards,<br>
+                                            <strong>Yotzaac System</strong>
+                                        </p>
+                                    </td>
+                                </tr>
+
+                                <!-- Footer -->
+                                <tr>
+                                    <td
+                                        style="background-color: #f8f9fa; padding: 30px; text-align: center; border-radius: 0 0 12px 12px;">
+                                        <p
+                                            style="color: #6b7280; font-size: 13px; line-height: 1.6; margin: 0 0 15px 0;">
+                                            For support, contact: <a href="mailto:admin@company.com"
+                                                style="color: #e94560; text-decoration: none;">Yotzaac@company.com</a>
+                                        </p>
+
+                                        <p style="color: #9ca3af; font-size: 12px; line-height: 1.6; margin: 0;">
+                                            This notification was sent to the admin team
+                                        </p>
+
+                                        <p
+                                            style="color: #9ca3af; font-size: 11px; line-height: 1.6; margin: 20px 0 0 0;">
+                                            © 2024 Yotzaac. All rights reserved.<br>
+                                            [Company Address]
+                                        </p>
+                                    </td>
+                                </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+</body>
+
+</html>

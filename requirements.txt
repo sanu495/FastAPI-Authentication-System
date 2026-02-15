@@ -1,0 +1,9 @@
+fastapi
+fastapi-mail
+pydantic
+pymysql
+uvicorn
+jinja2
+passlib[bcrypt]
+python-jose 
+python-multipart

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #000000;
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 260px;
+            height: 100vh;
+            background: #0a0a0a;
+            backdrop-filter: blur(10px);
+            border-right: 1px solid #1a1a1a;
+            padding: 30px 0;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            padding: 0 30px 30px;
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff, #888888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .sidebar-menu {
+            margin-top: 30px;
+        }
+
+        .menu-item {
+            padding: 15px 30px;
+            color: #888888;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-left: 3px solid transparent;
+        }
+
+        .menu-item:hover {
+            background: #1a1a1a;
+            color: #ffffff;
+            border-left-color: #ffffff;
+        }
+
+        .menu-item.active {
+            background: #1a1a1a;
+            color: #ffffff;
+            border-left-color: #ffffff;
+        }
+
+        .menu-item-icon {
+            font-size: 20px;
+        }
+
+        .sidebar-footer {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            right: 0;
+            padding: 0 30px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 12px;
+            background: #1a1a1a;
+            border: 2px solid #2a2a2a;
+            border-radius: 10px;
+            color: #ff3b30;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .logout-btn:hover {
+            background: #2a2a2a;
+            border-color: #ff3b30;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            padding: 30px;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 20px 30px;
+            background: #0a0a0a;
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            border: 1px solid #1a1a1a;
+        }
+
+        .top-bar h1 {
+            font-size: 28px;
+            background: linear-gradient(135deg, #ffffff, #888888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 700;
+            border: 3px solid #1a1a1a;
+            color: #ffffff;
+        }
+
+        .user-info h3 {
+            font-size: 16px;
+            margin-bottom: 3px;
+        }
+
+        .user-info p {
+            font-size: 13px;
+            color: #888888;
+        }
+
+        /* User Details Card */
+        .user-details-card {
+            background: #0a0a0a;
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #1a1a1a;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .user-details-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ffffff, #888888, #444444);
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 700;
+            border: 4px solid #1a1a1a;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+
+        .profile-info h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .profile-info .user-email {
+            color: #888888;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .profile-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            border-radius: 20px;
+            color: #34c759;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .detail-item {
+            padding: 20px;
+            background: #0f0f0f;
+            border-radius: 12px;
+            border: 1px solid #1a1a1a;
+        }
+
+        .detail-item:hover {
+            background: #1a1a1a;
+            border-color: #2a2a2a;
+        }
+
+        .detail-label {
+            font-size: 13px;
+            color: #888888;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #0a0a0a;
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid #1a1a1a;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--card-color), transparent);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.1);
+            border-color: #2a2a2a;
+        }
+
+        .stat-card.purple {
+            --card-color: #ffffff;
+        }
+
+        .stat-card.blue {
+            --card-color: #888888;
+        }
+
+        .stat-card.green {
+            --card-color: #34c759;
+        }
+
+        .stat-card.orange {
+            --card-color: #ff9500;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card.blue .stat-icon {
+            background: #1a1a1a;
+        }
+
+        .stat-card.green .stat-icon {
+            background: #1a1a1a;
+        }
+
+        .stat-card.orange .stat-icon {
+            background: #1a1a1a;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #ffffff, var(--card-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: #888888;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Activity Feed */
+        .activity-card {
+            background: #0a0a0a;
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid #1a1a1a;
+        }
+
+        .activity-card h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .activity-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: #0f0f0f;
+            border-radius: 12px;
+            border: 1px solid #1a1a1a;
+        }
+
+        .activity-item:hover {
+            background: #1a1a1a;
+            border-color: #2a2a2a;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .activity-content h4 {
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .activity-content p {
+            font-size: 13px;
+            color: #888888;
+        }
+
+        /* Edit Button */
+        .edit-profile-btn {
+            padding: 12px 30px;
+            background: #ffffff;
+            color: #000000;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .edit-profile-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.3);
+            background: #eeeeee;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">Yotzaac</div>
+
+        <nav class="sidebar-menu">
+            <a href="#" class="menu-item active">
+                <span class="menu-item-icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="{{url_for('home')}}" class="menu-item">
+                <span class="menu-item-icon">👤</span>
+                <span>Profile</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <form action="/logout" method="post">
+                <button class="logout-btn">
+            </form>
+            <span>🚪</span>
+            <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <h1>Welcome Back! 👋</h1>
+            <div class="user-profile">
+                <div class="user-avatar">{{submit.user_name[0]}}{{submit.user_name[-1]}}</div>
+                <div class="user-info">
+                    <h3>{{submit.user_name}}</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Details Card -->
+        <div class="user-details-card">
+            <div class="profile-header">
+                <div class="profile-avatar">{{submit.user_name[0]}}{{submit.user_name[-1]}}</div>
+                <div class="profile-info">
+                    <h2>{{submit.user_name}}</h2>
+                    <p class="user-email">{{submit.email}}</p>
+                    <span class="profile-badge">✓ Verified Account</span>
+                    <br>
+                    <button class="edit-profile-btn">Edit Profile</button>
+                </div>
+            </div>
+
+            <div class="details-grid">
+                <div class="detail-item">
+                    <div class="detail-label">Username</div>
+                    <div class="detail-value">{{submit.user_name}}</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Email Address</div>
+                    <div class="detail-value">{{submit.email}}</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Phone Number</div>
+                    <div class="detail-value">+1 (555) 123-4567</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Location</div>
+                    <div class="detail-value">San Francisco, CA</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-label">Account Type</div>
+                    <div class="detail-value">Premium</div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

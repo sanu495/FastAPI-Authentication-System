@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Your Email - Dark Theme</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: #0f3460;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            width: 100%;
+            max-width: 500px;
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .email-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #e94560;
+            margin-bottom: 15px;
+            font-size: 32px;
+            font-weight: 600;
+        }
+
+        .message {
+            color: #a8b2d1;
+            margin-bottom: 25px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .email-address {
+            background: #1a1a2e;
+            border-radius: 10px;
+            padding: 15px 20px;
+            color: #10b981;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 25px 0;
+            word-break: break-all;
+        }
+
+        .info-box {
+            background: #1a1a2e;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .info-box h3 {
+            color: #ccd6f6;
+            font-size: 16px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-box li {
+            color: #a8b2d1;
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .info-box li:before {
+            content: "•";
+            position: absolute;
+            left: 5px;
+            color: #e94560;
+            font-weight: bold;
+        }
+
+        .warning-box {
+            background: rgba(233, 69, 96, 0.1);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin: 25px 0;
+        }
+
+        .warning-box p {
+            color: #fca5a5;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .btn-container {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            background: linear-gradient(135deg, #e94560 0%, #c62a4c 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            box-shadow: 0 10px 25px rgba(233, 69, 96, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #e94560;
+            color: #e94560;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(233, 69, 96, 0.1);
+            box-shadow: none;
+        }
+
+        .footer-text {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 30px;
+            line-height: 1.6;
+        }
+
+        .footer-text a {
+            color: #e94560;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .footer-text a:hover {
+            color: #ff6b85;
+        }
+
+        .divider {
+            color: #64748b;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 40px 25px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .email-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="email-icon">📧</div>
+        
+        <h1>Check Your Email</h1>
+        
+        <p class="message">
+            We've sent a password reset link to your email address.
+        </p>
+
+        <div class="email-address">
+            {{email_data}}
+        </div>
+
+        <div class="info-box">
+            <h3>Next Steps:</h3>
+            <ul>
+                <li>Check your inbox for an email from us</li>
+                <li>Click the password reset link in the email</li>
+                <li>The link will expire in 1 hour for security</li>
+                <li>Check your spam folder if you don't see it</li>
+            </ul>
+        </div>
+
+        <div class="btn-container">
+            <form action="/resend-reset-link" method="POST" style="margin: 0;">
+                <button type="submit" class="btn btn-secondary">Resend Reset Link</button>
+            </form>
+        </div>
+
+        <p class="footer-text">
+            Having trouble? <a href="#">Contact Support</a>
+        </p>
+    </div>
+</body>
+</html>
